@@ -95,19 +95,25 @@ class ImageLabel(QLabel):
         self.setAlignment(Qt.AlignCenter)
         self.setStyleSheet("""
             QLabel {
-                border: 2px dashed #aaa;
-                border-radius: 5px;
-                padding: 20px;
-                background-color: #f8f8f8;
-                color: #666;
-                font-size: 14px;
+                border: 3px dashed #dee2e6;
+                border-radius: 12px;
+                padding: 30px;
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #ffffff, stop:1 #f8f9fa);
+                color: #6c757d;
+                font-size: 16px;
+                font-weight: 500;
+                min-height: 200px;
             }
             QLabel:hover {
-                border-color: #666;
-                background-color: #f0f0f0;
+                border-color: #007bff;
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #f8f9ff, stop:1 #e3f2fd);
+                color: #007bff;
+                transform: scale(1.02);
             }
         """)
-        self.setMinimumSize(300, 200)
+        self.setMinimumSize(350, 250)
         self.clicked = False
     
     def mousePressEvent(self, event):
@@ -156,8 +162,14 @@ class SteganographyGUI(QMainWindow):
     
     def init_ui(self):
         """Initialize the user interface"""
-        self.setWindowTitle("Steganography Tool - Hide Messages in Images")
-        self.setGeometry(100, 100, 1200, 800)
+        self.setWindowTitle("🔐 Steganography Tool - Hide Messages in Images")
+        self.setGeometry(100, 100, 1400, 900)
+        
+        # Set window icon if available
+        try:
+            self.setWindowIcon(QIcon("icon.png"))
+        except:
+            pass
         
         # Central widget
         central_widget = QWidget()
@@ -166,6 +178,7 @@ class SteganographyGUI(QMainWindow):
         # Create tab widget
         self.tab_widget = QTabWidget()
         central_widget_layout = QVBoxLayout(central_widget)
+        central_widget_layout.setContentsMargins(20, 20, 20, 20)
         central_widget_layout.addWidget(self.tab_widget)
         
         # Create tabs
@@ -174,7 +187,7 @@ class SteganographyGUI(QMainWindow):
         self.create_analyze_tab()
         
         # Status bar
-        self.statusBar().showMessage("Ready")
+        self.statusBar().showMessage("Ready to hide secrets! 🕵️")
         
         # Progress bar
         self.progress_bar = QProgressBar()
@@ -184,7 +197,7 @@ class SteganographyGUI(QMainWindow):
     def create_embed_tab(self):
         """Create the embed message tab"""
         embed_widget = QWidget()
-        self.tab_widget.addTab(embed_widget, "Embed Message")
+        self.tab_widget.addTab(embed_widget, "🔒 Hide Message")
         
         layout = QVBoxLayout(embed_widget)
         
@@ -197,7 +210,7 @@ class SteganographyGUI(QMainWindow):
         left_layout = QVBoxLayout(left_panel)
         
         # Image group
-        image_group = QGroupBox("Cover Image")
+        image_group = QGroupBox("📷 Cover Image")
         image_layout = QVBoxLayout(image_group)
         
         self.cover_image_label = ImageLabel("Drop cover image here or click to browse")
@@ -217,7 +230,7 @@ class SteganographyGUI(QMainWindow):
         right_layout = QVBoxLayout(right_panel)
         
         # Message group
-        message_group = QGroupBox("Secret Message")
+        message_group = QGroupBox("💬 Secret Message")
         message_layout = QVBoxLayout(message_group)
         
         self.message_text = QTextEdit()
@@ -233,7 +246,7 @@ class SteganographyGUI(QMainWindow):
         right_layout.addWidget(message_group)
         
         # Settings group
-        settings_group = QGroupBox("Settings")
+        settings_group = QGroupBox("⚙️ Security Settings")
         settings_layout = QGridLayout(settings_group)
         
         # Bits per channel
@@ -266,33 +279,49 @@ class SteganographyGUI(QMainWindow):
         self.capacity_label = QLabel("Capacity: Unknown")
         self.capacity_label.setStyleSheet("""
             QLabel {
-                background-color: #f0f0f0;
-                border: 1px solid #ccc;
-                border-radius: 3px;
-                padding: 8px;
-                font-weight: bold;
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #f8f9fa, stop:1 #e9ecef);
+                border: 2px solid #dee2e6;
+                border-radius: 12px;
+                padding: 16px;
+                font-weight: 700;
+                font-size: 15px;
+                color: #495057;
+                min-height: 20px;
             }
         """)
         right_layout.addWidget(self.capacity_label)
         
         # Embed button
-        self.embed_button = QPushButton("Embed Message")
+        self.embed_button = QPushButton("🔒 Embed Message")
         self.embed_button.setStyleSheet("""
             QPushButton {
-                background-color: #4CAF50;
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #28a745, stop:1 #20c997);
                 color: white;
                 border: none;
-                border-radius: 5px;
-                padding: 10px;
-                font-size: 14px;
-                font-weight: bold;
+                border-radius: 12px;
+                padding: 16px 24px;
+                font-size: 16px;
+                font-weight: 700;
+                min-height: 24px;
             }
             QPushButton:hover {
-                background-color: #45a049;
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #218838, stop:1 #1e7e34);
+                transform: translateY(-2px);
+                box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+            }
+            QPushButton:pressed {
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #1e7e34, stop:1 #155724);
+                transform: translateY(0px);
             }
             QPushButton:disabled {
-                background-color: #cccccc;
-                color: #666666;
+                background: #e9ecef;
+                color: #6c757d;
+                transform: none;
+                box-shadow: none;
             }
         """)
         self.embed_button.clicked.connect(self.embed_message)
@@ -305,7 +334,7 @@ class SteganographyGUI(QMainWindow):
     def create_extract_tab(self):
         """Create the extract message tab"""
         extract_widget = QWidget()
-        self.tab_widget.addTab(extract_widget, "Extract Message")
+        self.tab_widget.addTab(extract_widget, "🔓 Extract Message")
         
         layout = QVBoxLayout(extract_widget)
         
@@ -318,7 +347,7 @@ class SteganographyGUI(QMainWindow):
         left_layout = QVBoxLayout(left_panel)
         
         # Image group
-        image_group = QGroupBox("Stego Image")
+        image_group = QGroupBox("📷 Stego Image")
         image_layout = QVBoxLayout(image_group)
         
         self.stego_image_label = ImageLabel("Drop stego image here or click to browse")
@@ -333,7 +362,7 @@ class SteganographyGUI(QMainWindow):
         right_layout = QVBoxLayout(right_panel)
         
         # Settings group
-        settings_group = QGroupBox("Extraction Settings")
+        settings_group = QGroupBox("🔧 Extraction Settings")
         settings_layout = QGridLayout(settings_group)
         
         # Bits per channel
@@ -357,23 +386,35 @@ class SteganographyGUI(QMainWindow):
         right_layout.addWidget(settings_group)
         
         # Extract button
-        self.extract_button = QPushButton("Extract Message")
+        self.extract_button = QPushButton("🔓 Extract Message")
         self.extract_button.setStyleSheet("""
             QPushButton {
-                background-color: #2196F3;
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #007bff, stop:1 #0056b3);
                 color: white;
                 border: none;
-                border-radius: 5px;
-                padding: 10px;
-                font-size: 14px;
-                font-weight: bold;
+                border-radius: 12px;
+                padding: 16px 24px;
+                font-size: 16px;
+                font-weight: 700;
+                min-height: 24px;
             }
             QPushButton:hover {
-                background-color: #1976D2;
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #0056b3, stop:1 #004085);
+                transform: translateY(-2px);
+                box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+            }
+            QPushButton:pressed {
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #004085, stop:1 #002752);
+                transform: translateY(0px);
             }
             QPushButton:disabled {
-                background-color: #cccccc;
-                color: #666666;
+                background: #e9ecef;
+                color: #6c757d;
+                transform: none;
+                box-shadow: none;
             }
         """)
         self.extract_button.clicked.connect(self.extract_message)
@@ -381,7 +422,7 @@ class SteganographyGUI(QMainWindow):
         right_layout.addWidget(self.extract_button)
         
         # Extracted message group
-        message_group = QGroupBox("Extracted Message")
+        message_group = QGroupBox("💬 Extracted Message")
         message_layout = QVBoxLayout(message_group)
         
         self.extracted_text = QTextEdit()
@@ -390,7 +431,27 @@ class SteganographyGUI(QMainWindow):
         message_layout.addWidget(self.extracted_text)
         
         # Save button
-        self.save_message_button = QPushButton("Save Message to File")
+        self.save_message_button = QPushButton("💾 Save Message to File")
+        self.save_message_button.setStyleSheet("""
+            QPushButton {
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #17a2b8, stop:1 #138496);
+                color: white;
+                border: none;
+                border-radius: 8px;
+                padding: 10px 16px;
+                font-size: 14px;
+                font-weight: 600;
+            }
+            QPushButton:hover {
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #138496, stop:1 #117a8b);
+            }
+            QPushButton:disabled {
+                background: #e9ecef;
+                color: #6c757d;
+            }
+        """)
         self.save_message_button.clicked.connect(self.save_extracted_message)
         self.save_message_button.setEnabled(False)
         message_layout.addWidget(self.save_message_button)
@@ -403,12 +464,12 @@ class SteganographyGUI(QMainWindow):
     def create_analyze_tab(self):
         """Create the image analysis tab"""
         analyze_widget = QWidget()
-        self.tab_widget.addTab(analyze_widget, "Image Analysis")
+        self.tab_widget.addTab(analyze_widget, "📊 Image Analysis")
         
         layout = QVBoxLayout(analyze_widget)
         
         # File selection
-        file_group = QGroupBox("Select Images for Analysis")
+        file_group = QGroupBox("📁 Select Images for Analysis")
         file_layout = QGridLayout(file_group)
         
         file_layout.addWidget(QLabel("Original Image:"), 0, 0)
@@ -416,7 +477,24 @@ class SteganographyGUI(QMainWindow):
         self.original_path_edit.setReadOnly(True)
         file_layout.addWidget(self.original_path_edit, 0, 1)
         
-        self.browse_original_button = QPushButton("Browse")
+        self.browse_original_button = QPushButton("📂 Browse")
+        self.browse_original_button.setStyleSheet("""
+            QPushButton {
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #6c757d, stop:1 #495057);
+                color: white;
+                border: none;
+                border-radius: 8px;
+                padding: 8px 16px;
+                font-size: 13px;
+                font-weight: 600;
+                min-width: 80px;
+            }
+            QPushButton:hover {
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #5a6268, stop:1 #343a40);
+            }
+        """)
         self.browse_original_button.clicked.connect(self.browse_original_image)
         file_layout.addWidget(self.browse_original_button, 0, 2)
         
@@ -425,14 +503,31 @@ class SteganographyGUI(QMainWindow):
         self.stego_path_edit.setReadOnly(True)
         file_layout.addWidget(self.stego_path_edit, 1, 1)
         
-        self.browse_stego_button = QPushButton("Browse")
+        self.browse_stego_button = QPushButton("📂 Browse")
+        self.browse_stego_button.setStyleSheet("""
+            QPushButton {
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #6c757d, stop:1 #495057);
+                color: white;
+                border: none;
+                border-radius: 8px;
+                padding: 8px 16px;
+                font-size: 13px;
+                font-weight: 600;
+                min-width: 80px;
+            }
+            QPushButton:hover {
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #5a6268, stop:1 #343a40);
+            }
+        """)
         self.browse_stego_button.clicked.connect(self.browse_stego_image)
         file_layout.addWidget(self.browse_stego_button, 1, 2)
         
         layout.addWidget(file_group)
         
         # Analysis settings
-        settings_group = QGroupBox("Analysis Settings")
+        settings_group = QGroupBox("⚙️ Analysis Settings")
         settings_layout = QGridLayout(settings_group)
         
         settings_layout.addWidget(QLabel("Bits per channel:"), 0, 0)
@@ -444,23 +539,35 @@ class SteganographyGUI(QMainWindow):
         layout.addWidget(settings_group)
         
         # Analyze button
-        self.analyze_button = QPushButton("Analyze Images")
+        self.analyze_button = QPushButton("📊 Analyze Images")
         self.analyze_button.setStyleSheet("""
             QPushButton {
-                background-color: #FF9800;
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #fd7e14, stop:1 #e83e8c);
                 color: white;
                 border: none;
-                border-radius: 5px;
-                padding: 10px;
-                font-size: 14px;
-                font-weight: bold;
+                border-radius: 12px;
+                padding: 16px 24px;
+                font-size: 16px;
+                font-weight: 700;
+                min-height: 24px;
             }
             QPushButton:hover {
-                background-color: #F57C00;
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #e55a00, stop:1 #d63384);
+                transform: translateY(-2px);
+                box-shadow: 0 4px 12px rgba(253, 126, 20, 0.3);
+            }
+            QPushButton:pressed {
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #d63384, stop:1 #b02a37);
+                transform: translateY(0px);
             }
             QPushButton:disabled {
-                background-color: #cccccc;
-                color: #666666;
+                background: #e9ecef;
+                color: #6c757d;
+                transform: none;
+                box-shadow: none;
             }
         """)
         self.analyze_button.clicked.connect(self.analyze_images)
@@ -468,7 +575,7 @@ class SteganographyGUI(QMainWindow):
         layout.addWidget(self.analyze_button)
         
         # Results
-        results_group = QGroupBox("Analysis Results")
+        results_group = QGroupBox("📈 Analysis Results")
         results_layout = QVBoxLayout(results_group)
         
         self.analysis_results = QTextEdit()
@@ -479,37 +586,224 @@ class SteganographyGUI(QMainWindow):
         layout.addWidget(results_group)
     
     def apply_style(self):
-        """Apply modern styling to the application"""
+        """Apply modern Material Design styling to the application"""
         self.setStyleSheet("""
+            /* Main Window */
             QMainWindow {
-                background-color: #ffffff;
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #f8f9fa, stop:1 #e9ecef);
+                color: #212529;
             }
+            
+            /* Tab Widget */
             QTabWidget::pane {
-                border: 1px solid #cccccc;
+                border: 1px solid #dee2e6;
+                border-radius: 8px;
                 background-color: #ffffff;
+                margin-top: -1px;
             }
+            
             QTabBar::tab {
-                background-color: #f0f0f0;
-                padding: 8px 16px;
-                margin-right: 2px;
-                border-top-left-radius: 4px;
-                border-top-right-radius: 4px;
-            }
-            QTabBar::tab:selected {
-                background-color: #ffffff;
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #f8f9fa, stop:1 #e9ecef);
+                border: 1px solid #dee2e6;
                 border-bottom: none;
+                padding: 12px 24px;
+                margin-right: 2px;
+                border-top-left-radius: 8px;
+                border-top-right-radius: 8px;
+                font-weight: 600;
+                font-size: 14px;
+                color: #6c757d;
+                min-width: 120px;
             }
+            
+            QTabBar::tab:selected {
+                background: #ffffff;
+                color: #495057;
+                border-bottom: 2px solid #007bff;
+                font-weight: 700;
+            }
+            
+            QTabBar::tab:hover {
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #ffffff, stop:1 #f8f9fa);
+                color: #495057;
+            }
+            
+            /* Group Boxes */
             QGroupBox {
-                font-weight: bold;
-                border: 2px solid #cccccc;
-                border-radius: 5px;
-                margin-top: 10px;
-                padding-top: 10px;
+                font-weight: 700;
+                font-size: 16px;
+                color: #495057;
+                border: 2px solid #e9ecef;
+                border-radius: 12px;
+                margin-top: 16px;
+                padding-top: 20px;
+                background-color: #ffffff;
             }
+            
             QGroupBox::title {
                 subcontrol-origin: margin;
-                left: 10px;
-                padding: 0 5px 0 5px;
+                left: 16px;
+                padding: 0 12px 0 12px;
+                background-color: #ffffff;
+                color: #007bff;
+            }
+            
+            /* Labels */
+            QLabel {
+                color: #495057;
+                font-size: 14px;
+            }
+            
+            /* Text Edit */
+            QTextEdit {
+                border: 2px solid #e9ecef;
+                border-radius: 8px;
+                padding: 12px;
+                font-size: 14px;
+                background-color: #ffffff;
+                selection-background-color: #007bff;
+            }
+            
+            QTextEdit:focus {
+                border-color: #007bff;
+                box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+            }
+            
+            /* Line Edit */
+            QLineEdit {
+                border: 2px solid #e9ecef;
+                border-radius: 8px;
+                padding: 10px 12px;
+                font-size: 14px;
+                background-color: #ffffff;
+                selection-background-color: #007bff;
+            }
+            
+            QLineEdit:focus {
+                border-color: #007bff;
+            }
+            
+            QLineEdit:disabled {
+                background-color: #f8f9fa;
+                color: #6c757d;
+            }
+            
+            /* Spin Box */
+            QSpinBox {
+                border: 2px solid #e9ecef;
+                border-radius: 8px;
+                padding: 8px 12px;
+                font-size: 14px;
+                background-color: #ffffff;
+                min-width: 80px;
+            }
+            
+            QSpinBox:focus {
+                border-color: #007bff;
+            }
+            
+            QSpinBox::up-button {
+                subcontrol-origin: border;
+                subcontrol-position: top right;
+                width: 20px;
+                border-left: 1px solid #e9ecef;
+                border-top-right-radius: 6px;
+                background-color: #f8f9fa;
+            }
+            
+            QSpinBox::up-button:hover {
+                background-color: #e9ecef;
+            }
+            
+            QSpinBox::down-button {
+                subcontrol-origin: border;
+                subcontrol-position: bottom right;
+                width: 20px;
+                border-left: 1px solid #e9ecef;
+                border-bottom-right-radius: 6px;
+                background-color: #f8f9fa;
+            }
+            
+            QSpinBox::down-button:hover {
+                background-color: #e9ecef;
+            }
+            
+            /* Check Box */
+            QCheckBox {
+                font-size: 14px;
+                color: #495057;
+                spacing: 8px;
+            }
+            
+            QCheckBox::indicator {
+                width: 18px;
+                height: 18px;
+                border: 2px solid #e9ecef;
+                border-radius: 4px;
+                background-color: #ffffff;
+            }
+            
+            QCheckBox::indicator:checked {
+                background-color: #007bff;
+                border-color: #007bff;
+                image: url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHZpZXdCb3g9IjAgMCAxMiAxMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTEwIDNMNC41IDguNUwyIDYiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPgo=);
+            }
+            
+            QCheckBox::indicator:hover {
+                border-color: #007bff;
+            }
+            
+            /* Progress Bar */
+            QProgressBar {
+                border: 2px solid #e9ecef;
+                border-radius: 8px;
+                text-align: center;
+                font-weight: 600;
+                background-color: #f8f9fa;
+            }
+            
+            QProgressBar::chunk {
+                background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                    stop:0 #007bff, stop:1 #0056b3);
+                border-radius: 6px;
+            }
+            
+            /* Status Bar */
+            QStatusBar {
+                background-color: #f8f9fa;
+                border-top: 1px solid #dee2e6;
+                color: #6c757d;
+                font-size: 13px;
+            }
+            
+            /* Scroll Area */
+            QScrollArea {
+                border: none;
+                background-color: transparent;
+            }
+            
+            QScrollBar:vertical {
+                background-color: #f8f9fa;
+                width: 12px;
+                border-radius: 6px;
+            }
+            
+            QScrollBar::handle:vertical {
+                background-color: #dee2e6;
+                border-radius: 6px;
+                min-height: 20px;
+            }
+            
+            QScrollBar::handle:vertical:hover {
+                background-color: #adb5bd;
+            }
+            
+            QScrollBar::add-line:vertical,
+            QScrollBar::sub-line:vertical {
+                height: 0px;
             }
         """)
     
@@ -603,32 +897,37 @@ class SteganographyGUI(QMainWindow):
             
             if message_size > capacity:
                 self.capacity_label.setText(
-                    f"Capacity: {capacity} bytes (MESSAGE TOO LARGE!)"
+                    f"⚠️ MESSAGE TOO LARGE!\nCapacity: {capacity:,} bytes\nMessage: {message_size:,} bytes"
                 )
                 self.capacity_label.setStyleSheet("""
                     QLabel {
-                        background-color: #ffebee;
-                        border: 1px solid #f44336;
-                        border-radius: 3px;
-                        padding: 8px;
-                        font-weight: bold;
-                        color: #c62828;
+                        background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                            stop:0 #fff5f5, stop:1 #fed7d7);
+                        border: 2px solid #f56565;
+                        border-radius: 12px;
+                        padding: 16px;
+                        font-weight: 700;
+                        font-size: 15px;
+                        color: #c53030;
+                        min-height: 20px;
                     }
                 """)
             else:
                 usage_percent = (message_size / capacity * 100) if capacity > 0 else 0
                 self.capacity_label.setText(
-                    f"Capacity: {capacity} bytes "
-                    f"(Using: {message_size} bytes, {usage_percent:.1f}%)"
+                    f"✅ Ready to embed\nCapacity: {capacity:,} bytes\nUsing: {message_size:,} bytes ({usage_percent:.1f}%)"
                 )
                 self.capacity_label.setStyleSheet("""
                     QLabel {
-                        background-color: #e8f5e8;
-                        border: 1px solid #4caf50;
-                        border-radius: 3px;
-                        padding: 8px;
-                        font-weight: bold;
-                        color: #2e7d32;
+                        background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                            stop:0 #f0fff4, stop:1 #c6f6d5);
+                        border: 2px solid #48bb78;
+                        border-radius: 12px;
+                        padding: 16px;
+                        font-weight: 700;
+                        font-size: 15px;
+                        color: #2f855a;
+                        min-height: 20px;
                     }
                 """)
                 

@@ -154,3 +154,4 @@ Your steganography project is now **perfect and ready to use**:
 - `PROJECT_REPORT.md` ← **Academic report**
 
 **Your project is complete, professional, and ready for submission!** ✨
+

@@ -71,8 +71,8 @@ class SimpleSteganographyGUI(QMainWindow):
         self.init_ui()
     
     def init_ui(self):
-        self.setWindowTitle("Steganography Tool - Simple Interface")
-        self.setGeometry(100, 100, 900, 700)
+        self.setWindowTitle("🔐 Steganography Tool - Simple Interface")
+        self.setGeometry(100, 100, 1000, 800)
         
         # Central widget
         central_widget = QWidget()
@@ -81,6 +81,7 @@ class SimpleSteganographyGUI(QMainWindow):
         # Create tab widget
         self.tab_widget = QTabWidget()
         layout = QVBoxLayout(central_widget)
+        layout.setContentsMargins(20, 20, 20, 20)
         layout.addWidget(self.tab_widget)
         
         # Create tabs
@@ -88,12 +89,12 @@ class SimpleSteganographyGUI(QMainWindow):
         self.create_extract_tab()
         
         # Status bar
-        self.statusBar().showMessage("Ready")
+        self.statusBar().showMessage("Ready to hide secrets! 🕵️")
     
     def create_embed_tab(self):
         """Create the embed message tab"""
         embed_widget = QWidget()
-        self.tab_widget.addTab(embed_widget, "Hide Message")
+        self.tab_widget.addTab(embed_widget, "🔒 Hide Message")
         
         layout = QVBoxLayout(embed_widget)
         
@@ -202,7 +203,7 @@ class SimpleSteganographyGUI(QMainWindow):
     def create_extract_tab(self):
         """Create the extract message tab"""
         extract_widget = QWidget()
-        self.tab_widget.addTab(extract_widget, "Extract Message")
+        self.tab_widget.addTab(extract_widget, "🔓 Extract Message")
         
         layout = QVBoxLayout(extract_widget)
         
